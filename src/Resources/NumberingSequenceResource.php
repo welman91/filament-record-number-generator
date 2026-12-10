@@ -152,9 +152,21 @@ class NumberingSequenceResource extends Resource
 					->label(__('filament-record-number-generator::record-number-generator.table.model_type'))
 					->formatStateUsing(fn(string $state): string => class_basename($state))
 					->sortable(),
+
+				TextColumn::make('prefix')
+					->label('Prefix')
+					->searchable()
+					->sortable(),
+
 				TextColumn::make('pattern')
 					->label(__('filament-record-number-generator::record-number-generator.table.pattern'))
 					->searchable(),
+
+				TextColumn::make('attribute')
+					->label('Attribute')
+					->searchable()
+					->sortable(),
+
 				TextColumn::make('reset_frequency')
 					->label(__('filament-record-number-generator::record-number-generator.table.reset_frequency'))
 					->badge(),
@@ -164,6 +176,17 @@ class NumberingSequenceResource extends Resource
 				IconColumn::make('is_active')
 					->label(__('filament-record-number-generator::record-number-generator.table.is_active'))
 					->boolean(),
+
+				TextColumn::make('suffix')
+					->label('Suffix')
+					->searchable()
+					->sortable(),
+
+				TextColumn::make('initial_value')
+					->label('Start')
+					->searchable()
+					->sortable(),
+
 				TextColumn::make('created_at')
 					->label(__('filament-record-number-generator::record-number-generator.table.created_at'))
 					->dateTime()
