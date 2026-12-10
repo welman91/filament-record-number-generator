@@ -2,12 +2,15 @@
 
 namespace Welman91\FilamentRecordNumberGenerator\Models;
 
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
+use Welman91\FilamentRecordNumberGenerator\Policies\NumberingSequencePolicy;
+use Welman91\FilamentRecordNumberGenerator\Enums\ResetFrequency;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Welman91\FilamentRecordNumberGenerator\Enums\ResetFrequency;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 
+#[UsePolicy(NumberingSequencePolicy::class)]
 class NumberingSequence extends Model
 {
 	use SoftDeletes;
@@ -17,12 +20,12 @@ class NumberingSequence extends Model
 	protected function casts(): array
 	{
 		return [
-			'reset_frequency' => ResetFrequency::class,
-			'is_gap_free' => 'boolean',
-			'is_active' => 'boolean',
-			'custom_tokens' => 'array',
+			'reset_frequency'         => ResetFrequency::class,
+			'is_gap_free'             => 'boolean',
+			'is_active'               => 'boolean',
+			'custom_tokens'           => 'array',
 			'fiscal_year_start_month' => 'integer',
-			'initial_value' => 'integer',
+			'initial_value'           => 'integer',
 		];
 	}
 
