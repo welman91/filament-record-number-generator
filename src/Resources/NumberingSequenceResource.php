@@ -2,27 +2,28 @@
 
 namespace Welman91\FilamentRecordNumberGenerator\Resources;
 
-use Carbon\Carbon;
-use Filament\Facades\Filament;
-use Filament\Forms\Components\KeyValue;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
-use Filament\Resources\Resource;
-use Filament\Schemas\Components\Section;
-use Filament\Schemas\Components\Utilities\Get;
-use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Table;
-use Welman91\FilamentRecordNumberGenerator\Concerns\HasNumbering;
-use Welman91\FilamentRecordNumberGenerator\Enums\ResetFrequency;
+use Welman91\FilamentRecordNumberGenerator\Resources\NumberingSequenceResource\RelationManagers\NumberingCounterRelationManager;
+use Welman91\FilamentRecordNumberGenerator\Resources\NumberingSequenceResource\Pages\CreateNumberingSequence;
+use Welman91\FilamentRecordNumberGenerator\Resources\NumberingSequenceResource\Pages\ListNumberingSequences;
+use Welman91\FilamentRecordNumberGenerator\Resources\NumberingSequenceResource\Pages\EditNumberingSequence;
 use Welman91\FilamentRecordNumberGenerator\FilamentRecordNumberGeneratorPlugin;
 use Welman91\FilamentRecordNumberGenerator\Models\NumberingSequence;
-use Welman91\FilamentRecordNumberGenerator\Resources\NumberingSequenceResource\Pages\CreateNumberingSequence;
-use Welman91\FilamentRecordNumberGenerator\Resources\NumberingSequenceResource\Pages\EditNumberingSequence;
-use Welman91\FilamentRecordNumberGenerator\Resources\NumberingSequenceResource\Pages\ListNumberingSequences;
+use Welman91\FilamentRecordNumberGenerator\Concerns\HasNumbering;
+use Welman91\FilamentRecordNumberGenerator\Enums\ResetFrequency;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
+use Filament\Forms\Components\KeyValue;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
+use Filament\Support\Icons\Heroicon;
+use Filament\Resources\Resource;
+use Filament\Facades\Filament;
+use Filament\Schemas\Schema;
+use Filament\Tables\Table;
+use Carbon\Carbon;
 
 class NumberingSequenceResource extends Resource
 {
@@ -96,7 +97,7 @@ class NumberingSequenceResource extends Resource
 					->live(),
 				Select::make('fiscal_year_start_month')
 					->label(__('filament-record-number-generator::record-number-generator.form.fiscal_year_start_month'))
-					->options(fn() => collect(range(1, 12))->mapWithKeys(fn(int $m) => [
+					->options(fn()               => collect(range(1, 12))->mapWithKeys(fn(int $m) => [
 						$m => Carbon::create()->month($m)->translatedFormat('F'),
 					])->all())
 					->default(config('filament-record-number-generator.default_fiscal_year_start_month'))
@@ -198,9 +199,16 @@ class NumberingSequenceResource extends Resource
 	public static function getPages(): array
 	{
 		return [
-			'index' => ListNumberingSequences::route('/'),
+			'index'  => ListNumberingSequences::route('/'),
 			'create' => CreateNumberingSequence::route('/create'),
-			'edit' => EditNumberingSequence::route('/{record}/edit'),
+			'edit'   => EditNumberingSequence::route('/{record}/edit'),
+		];
+	}
+
+	public static function getRelations(): array
+	{
+		return [
+			NumberingCounterRelationManager::class,
 		];
 	}
 }
